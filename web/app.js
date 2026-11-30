@@ -94,6 +94,10 @@ const LENTES = [
   { id: 'desastres', nome: 'Desastres', ic: '🌪', grupo: 'Terra', modo: 'media', col: 'desastres', peso: 'area', paleta: 'fogo', escala: 'log', fmt: 'int', sub: 'Desastres reconhecidos pelo governo federal no município' },
   { id: 'inundacao', nome: 'Inundações', ic: '🌧', grupo: 'Terra', modo: 'media', col: 'des_chuva', peso: 'area', paleta: 'azul', escala: 'lin', fmt: 'int', sub: 'Inundações, enxurradas e alagamentos reconhecidos no município' },
   { id: 'seca', nome: 'Secas', ic: '☀', grupo: 'Terra', modo: 'media', col: 'des_seca', peso: 'area', paleta: 'fogo', escala: 'lin', fmt: 'int', sub: 'Secas e estiagens reconhecidas no município' },
+  { id: 'clima-chuva', nome: 'Chuva fora do normal', ic: '🌧', grupo: 'Clima', modo: 'media', col: 'kal_chuva', paleta: 'azul', escala: 'lin', fmt: 'pct', sub: 'Dias com sinal de chuva forte para o lugar, ago a nov 2026 (Kalma.Institute)' },
+  { id: 'clima-calor', nome: 'Calor fora do normal', ic: '🌡', grupo: 'Clima', modo: 'media', col: 'kal_calor', paleta: 'fogo', escala: 'lin', fmt: 'pct', sub: 'Dias com sinal de calor acima do normal local, ago a nov 2026 (Kalma.Institute)' },
+  { id: 'clima-estiagem', nome: 'Estiagem', ic: '🏜', grupo: 'Clima', modo: 'media', col: 'kal_seca', paleta: 'terra', escala: 'lin', fmt: 'pct', sub: 'Dias com sinal de 5 dias ou mais sem chuva, ago a nov 2026 (Kalma.Institute)' },
+  { id: 'clima-frio', nome: 'Frio e geada', ic: '❄', grupo: 'Clima', modo: 'media', col: 'kal_frio', paleta: 'violeta', escala: 'lin', fmt: 'pct', sub: 'Dias com sinal de frio seguido ou geada, ago a nov 2026 (Kalma.Institute)' },
 ];
 const RAPIDAS = ['terreno', 'populacao', 'renda', 'comida', 'floresta', 'diplomas', 'fe'];
 

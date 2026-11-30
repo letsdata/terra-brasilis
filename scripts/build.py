@@ -93,6 +93,14 @@ if des is not None:
             col[b] = des[a].astype(float).values
     meta["anos_desastres"] = f"{int(des['ano_inicio'].dropna().iloc[0])}–{int(des['ano_fim'].dropna().iloc[0])}" if "ano_inicio" in des else ""
 
+kal = ler("kalma_sinais.csv")
+if kal is not None:
+    kal = kal.set_index("cod").reindex(mun.cod)
+    for a, b in [("chuva_forte_pct", "kal_chuva"), ("estiagem_pct", "kal_seca"), ("calor_pct", "kal_calor"),
+                 ("frio_pct", "kal_frio"), ("algum_sinal_pct", "kal_algum")]:
+        col[b] = kal[a].astype(float).values
+    meta["janela_kalma"] = f"{kal['inicio'].dropna().iloc[0]} a {kal['fim'].dropna().iloc[0]}"
+
 cob = ler("cobertura.csv")
 if cob is not None:
     cob = cob.set_index("cod").reindex(mun.cod)
@@ -580,6 +588,11 @@ COLUNAS = [
     ("ciencia", "Empregos em tecnologia e ciência", "soma", "int", "IBGE CEMPRE"),
     ("desastres", "Desastres reconhecidos", "media", "int", "MIDR/S2ID", "area"),
     ("des_chuva", "Inundações e enxurradas reconhecidas", "media", "int", "MIDR/S2ID", "area"), ("des_seca", "Secas reconhecidas", "media", "int", "MIDR/S2ID", "area"),
+    ("kal_chuva", "Dias com sinal de chuva forte (%)", "media", "pct", "Kalma.Institute (Halcyon)"),
+    ("kal_seca", "Dias com sinal de estiagem (%)", "media", "pct", "Kalma.Institute (Halcyon)"),
+    ("kal_calor", "Dias com sinal de calor (%)", "media", "pct", "Kalma.Institute (Halcyon)"),
+    ("kal_frio", "Dias com sinal de frio ou geada (%)", "media", "pct", "Kalma.Institute (Halcyon)"),
+    ("kal_algum", "Dias com algum sinal climático (%)", "media", "pct", "Kalma.Institute (Halcyon)"),
 ]
 cols_meta = []
 cols_out = {}
